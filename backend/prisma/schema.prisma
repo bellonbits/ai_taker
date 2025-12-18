@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  password   String
+  name       String?
+  role       Role     @default(AGENT)
+  merchantId String?
+  merchant   Merchant? @relation(fields: [merchantId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Merchant {
+  id            String         @id @default(uuid())
+  name          String
+  platform      Platform
+  users         User[]
+  conversations Conversation[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Conversation {
+  id            String        @id @default(uuid())
+  merchantId    String
+  merchant      Merchant      @relation(fields: [merchantId], references: [id])
+  customerPhone String
+  platform      SocialPlatform
+  status        ConvStatus    @default(OPEN)
+  messages      Message[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  cart          Cart?
+}
+
+model Cart {
+  id             String       @id @default(uuid())
+  conversationId String       @unique
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  totalAmount    Float
+  items          Json         // [{ name: "Item", price: 100 }]
+  isRecovered    Boolean      @default(false)
+  updatedAt      DateTime     @updatedAt
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  content        String
+  senderType     SenderType
+  createdAt      DateTime     @default(now())
+}
+
+enum Role {
+  ADMIN
+  AGENT
+}
+
+enum Platform {
+  SHOPIFY
+  WOOCOMMERCE
+  CUSTOM
+}
+
+enum SocialPlatform {
+  WHATSAPP
+  INSTAGRAM
+  MESSENGER
+  SMS
+}
+
+enum ConvStatus {
+  OPEN
+  CLOSED
+}
+
+enum SenderType {
+  USER
+  AGENT
+  AI
+}

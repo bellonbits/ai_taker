@@ -12,7 +12,7 @@ export const Hero: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16">
-          
+
           {/* Text Content */}
           <div className="flex-1 text-center lg:text-left">
             <motion.div
@@ -24,15 +24,15 @@ export const Hero: React.FC = () => {
                 <span className="flex h-2 w-2 rounded-full bg-brand-500 mr-2 animate-pulse"></span>
                 New: AI-Powered Recovery Agent
               </div>
-              
+
               <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-white mb-6 leading-[1.1]">
-                Turn Conversations into <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-200">Revenue.</span>
+                Turn Conversations into <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-brand-300 to-brand-200">Revenue.</span>
               </h1>
-              
+
               <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 The operating system for social commerce. Automate sales, recover abandoned carts, and support customers on WhatsApp & Instagram.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
                 <Button variant="secondary" size="lg" className="w-full sm:w-auto">
                   Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
@@ -87,42 +87,42 @@ export const Hero: React.FC = () => {
 
                 {/* Chat Area */}
                 <div className="space-y-4">
-                   {/* Message 1 */}
-                   <div className="flex items-start gap-3">
+                  {/* Message 1 */}
+                  <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-gray-700 flex-shrink-0" />
                     <div className="bg-gray-800 p-3 rounded-2xl rounded-tl-none text-sm text-gray-200 max-w-[80%]">
                       Hey! I left some items in my cart. Is the promo code still valid?
                     </div>
-                   </div>
+                  </div>
 
-                   {/* Message 2 (Bot) */}
-                   <div className="flex items-start gap-3 flex-row-reverse">
+                  {/* Message 2 (Bot) */}
+                  <div className="flex items-start gap-3 flex-row-reverse">
                     <div className="w-8 h-8 rounded-full bg-brand-600 flex-shrink-0 flex items-center justify-center text-xs">V</div>
                     <div className="bg-brand-600 p-3 rounded-2xl rounded-tr-none text-sm text-white max-w-[80%] shadow-lg shadow-brand-500/20">
                       Hi Sarah! 👋 Yes, your code <span className="font-mono bg-white/20 px-1 rounded">WELCOME20</span> is valid for 2 more hours! Check out now?
                     </div>
-                   </div>
+                  </div>
 
-                   {/* Product Card inside chat */}
-                   <div className="flex justify-end">
-                      <div className="bg-dark-700 border border-white/5 p-3 rounded-xl max-w-[240px] shadow-xl">
-                        <div className="h-32 bg-gray-600 rounded-lg mb-3 overflow-hidden relative group">
-                          <img src="https://picsum.photos/400/300" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          <div className="absolute top-2 right-2 bg-black/50 px-2 py-1 rounded text-xs font-medium text-white backdrop-blur-sm">
-                            -20%
-                          </div>
+                  {/* Product Card inside chat */}
+                  <div className="flex justify-end">
+                    <div className="bg-dark-700 border border-white/5 p-3 rounded-xl max-w-[240px] shadow-xl">
+                      <div className="h-32 bg-gray-600 rounded-lg mb-3 overflow-hidden relative group">
+                        <img src="https://picsum.photos/400/300" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div className="absolute top-2 right-2 bg-black/50 px-2 py-1 rounded text-xs font-medium text-white backdrop-blur-sm">
+                          -20%
                         </div>
-                        <div className="text-white font-medium text-sm">Minimalist Watch</div>
-                        <div className="text-gray-400 text-xs mb-3">Black / Leather Strap</div>
-                        <button className="w-full bg-white text-dark-900 text-xs font-bold py-2 rounded-lg hover:bg-gray-100 transition-colors">
-                          Buy for $120.00
-                        </button>
                       </div>
-                   </div>
+                      <div className="text-white font-medium text-sm">Minimalist Watch</div>
+                      <div className="text-gray-400 text-xs mb-3">Black / Leather Strap</div>
+                      <button className="w-full bg-white text-dark-900 text-xs font-bold py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        Buy for $120.00
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Floating Stats Card */}
-                <motion.div 
+                <motion.div
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 1, duration: 0.5 }}
@@ -142,18 +142,18 @@ export const Hero: React.FC = () => {
                   </div>
                 </motion.div>
 
-                 {/* Integration Icons */}
+                {/* Integration Icons */}
                 <div className="absolute -left-6 -bottom-6 flex gap-2">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 flex items-center justify-center shadow-lg border border-white/20">
-                     <Instagram className="text-white h-6 w-6" />
+                    <Instagram className="text-white h-6 w-6" />
                   </div>
                   <div className="w-12 h-12 rounded-xl bg-green-500 flex items-center justify-center shadow-lg border border-white/20">
-                     <MessageCircle className="text-white h-6 w-6" />
+                    <MessageCircle className="text-white h-6 w-6" />
                   </div>
                 </div>
 
               </div>
-              
+
               {/* Background Blob behind phone */}
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl -z-10" />
             </motion.div>
